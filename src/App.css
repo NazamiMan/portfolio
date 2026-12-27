@@ -83,7 +83,7 @@
 
 .intro-copy > .intro-tech-text {
   width: 100%;
-  height: clamp(58px, 6vw, 76px);
+  height: clamp(88px, 8vw, 112px);
   color: #d3c7f1;
   pointer-events: auto;
 }
@@ -146,7 +146,7 @@
   }
 
   .intro-copy > .intro-tech-text {
-    height: clamp(48px, 6vw, 60px);
+    height: clamp(112px, 16vw, 128px);
   }
 }
 
@@ -177,7 +177,7 @@
   }
 
   .intro-copy > .intro-tech-text {
-    height: 48px;
+    height: 104px;
   }
 
   .navbar-container {

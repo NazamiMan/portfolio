@@ -52,8 +52,8 @@ function App() {
               accentColor="#a78bfa"
               align="left"
               reach={110}
-              labels={false}
-              selection={false}
+              labels
+              selection
               draggable={false}
               className="intro-tech-text"
             />

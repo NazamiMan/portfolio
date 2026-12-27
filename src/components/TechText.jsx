@@ -333,7 +333,7 @@ const TechText = ({
       gradient.addColorStop(0, `rgba(0, 0, 0, ${strength})`);
       if (inner > 0.995) {
         gradient.addColorStop(0.995, `rgba(0, 0, 0, ${strength})`);
-        gradient.addColorStop(1, 'rgba(0, 0, 0)');
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
         return gradient;
       }
       for (let i = 0; i <= FALLOFF_STEPS; i++) {
