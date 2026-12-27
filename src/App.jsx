@@ -70,7 +70,7 @@ function App() {
       <div className="navbar-container">
         <GooeyNav
           items={items}
-          initialActiveIndex={6}
+          initialActiveIndex={0}
           theme="dark"
           size="sm"
           particleCount={12}
