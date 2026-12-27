@@ -41,19 +41,51 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 0 1000px 70px 20px;
+  padding: 30px 24px 100px;
+  pointer-events: none;
+}
+
+.intro-content {
+  display: flex;
+  width: min(100%, 1120px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 60px);
   pointer-events: none;
 }
 
 .portrait-reveal {
-  width: min(90vw, 600px);
-  height: min(70vw, 600px);
+  width: clamp(300px, 42vw, 560px);
+  height: clamp(300px, 42vw, 560px);
+  flex: 0 0 auto;
   pointer-events: auto;
   filter:
     drop-shadow(0 0 1px rgba(255, 255, 255, 0.9))
     drop-shadow(0 0 9px rgba(255, 255, 255, 0.28))
     drop-shadow(0 18px 22px rgba(0, 0, 0, 0.42));
   animation: portrait-float 5s ease-in-out infinite;
+}
+
+.intro-copy {
+  width: min(100%, 500px);
+  color: #f7f5ff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.intro-copy h1 {
+  margin: 0 0 12px;
+  font-family: inherit;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.intro-copy > .intro-tech-text {
+  width: 100%;
+  height: clamp(58px, 6vw, 76px);
+  color: #d3c7f1;
+  pointer-events: auto;
 }
 
 @keyframes portrait-float {
@@ -101,12 +133,51 @@
 
 @media (max-width: 900px) {
   .portrait-stage {
-    padding-top: 42px;
+    padding: 42px 20px 70px;
   }
 
   .portrait-reveal {
-    width: min(78vw, 350px);
-    height: min(78vw, 350px);
+    width: min(40vw, 350px);
+    height: min(40vw, 350px);
+  }
+
+  .intro-copy h1 {
+    font-size: clamp(17px, 2vw, 22px);
+  }
+
+  .intro-copy > .intro-tech-text {
+    height: clamp(48px, 6vw, 60px);
+  }
+}
+
+@media (max-width: 640px) {
+  .portrait-stage {
+    padding: 92px 18px 24px;
+  }
+
+  .intro-content {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+
+  .portrait-reveal {
+    width: min(70vw, 300px);
+    height: min(70vw, 300px);
+  }
+
+  .intro-copy {
+    width: min(100%, 360px);
+    margin-top: -12px;
+  }
+
+  .intro-copy h1 {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  .intro-copy > .intro-tech-text {
+    height: 48px;
   }
 
   .navbar-container {

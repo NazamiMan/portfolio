@@ -1,6 +1,7 @@
 import GooeyNav from './components/GooeyNav.jsx'
 import GhostFibers from './components/GhostFibers.jsx'
 import HalftoneReveal from './components/HalftoneReveal.jsx'
+import TechText from './components/TechText.jsx'
 import portrait from './assets/port-gemini.webp'
 import './App.css'
 
@@ -27,18 +28,37 @@ function App() {
         <div className="backdrop-shade" />
       </div>
       <div className="portrait-stage">
-        <HalftoneReveal
-          src={portrait}
-          mode="mono"
-          shape="dot"
-          cellSize={6}
-          inkColor="#21152f"
-          paperColor="#d7d1df"
-          revealRadius={155}
-          className="portrait-reveal"
-          role="img"
-          aria-label="Foto portrait pribadi"
-        />
+        <div className="intro-content">
+          <HalftoneReveal
+            src={portrait}
+            mode="mono"
+            shape="dot"
+            cellSize={6}
+            inkColor="#21152f"
+            paperColor="#d7d1df"
+            revealRadius={155}
+            className="portrait-reveal"
+            role="img"
+            aria-label="Foto portrait pribadi"
+          />
+          <div className="intro-copy">
+            <h1>Hey, Im Firman Candra</h1>
+            <TechText
+              text="Software Developer"
+              fontFamily="'Poppins', sans-serif"
+              fontWeight={700}
+              fontSize={58}
+              color="#d3c7f1"
+              accentColor="#a78bfa"
+              align="left"
+              reach={110}
+              labels={false}
+              selection={false}
+              draggable={false}
+              className="intro-tech-text"
+            />
+          </div>
+        </div>
       </div>
       <div className="navbar-container">
         <GooeyNav
