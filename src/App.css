@@ -2,6 +2,25 @@
   min-height: 100vh;
 }
 
+.portfolio-swarm-cursor {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.portfolio-swarm-cursor .swarm-cursor-canvas {
+  z-index: 1;
+}
+
+.portfolio-swarm-cursor .swarm-cursor-content {
+  z-index: 0;
+  pointer-events: auto;
+}
+
 .portfolio-dashboard {
   position: relative;
   isolation: isolate;
