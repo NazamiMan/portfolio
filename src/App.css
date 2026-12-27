@@ -100,10 +100,6 @@
   line-height: 1.15;
 }
 
-.intro-copy > .intro-heading {
-  pointer-events: auto;
-}
-
 .intro-copy > .intro-tech-text {
   width: 100%;
   height: clamp(88px, 8vw, 112px);
@@ -114,7 +110,7 @@
 
 .intro-description {
   max-width: 46ch;
-  margin: -14px 0 0;
+  margin: -14px 0 0 5%;
   color: rgba(235, 229, 255, 0.82);
   font-size: clamp(14px, 1.2vw, 16px);
   line-height: 1.6;
@@ -124,7 +120,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
+  margin: 18px 0 0 5%;
 }
 
 .intro-action {
@@ -244,6 +240,9 @@
   .portrait-reveal {
     width: min(70vw, 300px);
     height: min(70vw, 300px);
+    position: relative;
+    top: -50px;
+    touch-action: none;
   }
 
   .intro-copy {

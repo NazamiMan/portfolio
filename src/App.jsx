@@ -10,9 +10,9 @@ import './App.css'
 const items = [
   { label: 'Home', href: '#home' },
   { label: 'About Me', href: '#about-me' },
-  { label: 'Pendidikan', href: '#pendidikan' },
   { label: 'Skills', href: '#skills' },
   { label: 'Pengalaman Kerja', href: '#pengalaman-kerja' },
+  { label: 'My Project', href: "my-project"},
   { label: 'Sertifikat', href: '#sertifikat' },
   { label: 'Hubungi Saya', href: '#hubungi-saya' },
 ]
