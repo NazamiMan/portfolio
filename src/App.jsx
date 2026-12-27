@@ -2,6 +2,7 @@ import GooeyNav from './components/GooeyNav.jsx'
 import GhostFibers from './components/GhostFibers.jsx'
 import HalftoneReveal from './components/HalftoneReveal.jsx'
 import TechText from './components/TechText.jsx'
+import SplitText from './components/SplitText.jsx'
 import portrait from './assets/port-gemini.webp'
 import './App.css'
 
@@ -42,7 +43,13 @@ function App() {
             aria-label="Foto portrait pribadi"
           />
           <div className="intro-copy">
-            <h1>Hey, Im Firman Candra</h1>
+            <SplitText
+              text="Hey, Im Firman Candra"
+              tag="h1"
+              textAlign="left"
+              hoverEffect="lift"
+              className="intro-heading"
+            />
             <TechText
               text="Software Developer"
               fontFamily="'Poppins', sans-serif"

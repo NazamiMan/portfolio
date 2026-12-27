@@ -81,9 +81,14 @@
   line-height: 1.15;
 }
 
+.intro-copy > .intro-heading {
+  pointer-events: auto;
+}
+
 .intro-copy > .intro-tech-text {
   width: 100%;
   height: clamp(88px, 8vw, 112px);
+  margin-top: -10px;
   color: #d3c7f1;
   pointer-events: auto;
 }
