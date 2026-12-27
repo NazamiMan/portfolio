@@ -48,8 +48,8 @@ function App() {
               fontFamily="'Poppins', sans-serif"
               fontWeight={700}
               fontSize={58}
-              color="#d3c7f1"
-              accentColor="#a78bfa"
+              color="#ffffff"
+              accentColor="#ffffff"
               align="left"
               reach={110}
               labels

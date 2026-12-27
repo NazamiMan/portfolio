@@ -73,7 +73,7 @@
 }
 
 .intro-copy h1 {
-  margin: 0 0 12px;
+  margin: 0 0 0 5%;
   font-family: inherit;
   font-size: clamp(17px, 2vw, 22px);
   font-weight: 400;
@@ -169,10 +169,10 @@
   .intro-copy {
     width: min(100%, 360px);
     margin-top: -12px;
+    text-align: left;
   }
 
   .intro-copy h1 {
-    margin-bottom: 8px;
     font-size: 17px;
   }
 
