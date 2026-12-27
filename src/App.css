@@ -1,0 +1,128 @@
+#root {
+  min-height: 100vh;
+}
+
+.portfolio-dashboard {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 48% 47%, rgba(80, 46, 135, 0.14), transparent 49%),
+    #09080d;
+}
+
+.visual-backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ghost-fibers-effect {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 8, 13, 0.2), rgba(9, 8, 13, 0.04) 54%, rgba(9, 8, 13, 0.18)),
+    linear-gradient(180deg, rgba(9, 8, 13, 0.08), rgba(9, 8, 13, 0.12) 54%, rgba(9, 8, 13, 0.28));
+}
+
+.portrait-stage {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 1000px 70px 20px;
+  pointer-events: none;
+}
+
+.portrait-reveal {
+  width: min(90vw, 600px);
+  height: min(70vw, 600px);
+  pointer-events: auto;
+  filter:
+    drop-shadow(0 0 1px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 9px rgba(255, 255, 255, 0.28))
+    drop-shadow(0 18px 22px rgba(0, 0, 0, 0.42));
+  animation: portrait-float 5s ease-in-out infinite;
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.navbar-container {
+  position: fixed;
+  z-index: 2;
+  top: 30px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 72px;
+  overflow-x: auto;
+  transform: translate(-50%, -72px);
+  scrollbar-width: none;
+}
+
+.navbar-container::-webkit-scrollbar {
+  display: none;
+}
+
+.portfolio-nav {
+  width: max-content;
+  max-width: none;
+}
+
+.portfolio-nav .gooey-nav__stage {
+  width: max-content;
+  max-width: none;
+}
+
+.portfolio-nav .gooey-nav__list {
+  width: max-content;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 900px) {
+  .portrait-stage {
+    padding-top: 42px;
+  }
+
+  .portrait-reveal {
+    width: min(78vw, 350px);
+    height: min(78vw, 350px);
+  }
+
+  .navbar-container {
+    max-width: calc(100vw + 124px);
+  }
+
+  .portfolio-nav {
+    --gn-font: 11px;
+    --gn-gap: 2px;
+    --gn-x: 6px;
+    --gn-y: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-reveal {
+    animation: none;
+  }
+}
