@@ -93,6 +93,62 @@
   pointer-events: auto;
 }
 
+.intro-description {
+  max-width: 46ch;
+  margin: -14px 0 0;
+  color: rgba(235, 229, 255, 0.82);
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.6;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.intro-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid rgba(196, 181, 253, 0.55);
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.12);
+  color: #f7f5ff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+  pointer-events: auto;
+}
+
+.intro-action:hover {
+  transform: translateY(-2px);
+  border-color: #c4b5fd;
+  background: rgba(124, 58, 237, 0.3);
+}
+
+.intro-action:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+.intro-action--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+}
+
+.intro-action--primary:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
 @keyframes portrait-float {
   0%,
   100% {
@@ -198,7 +254,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portrait-reveal {
+  .portrait-reveal,
+  .intro-action {
     animation: none;
+    transition: none;
   }
 }

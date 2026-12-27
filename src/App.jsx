@@ -64,6 +64,17 @@ function App() {
               draggable={false}
               className="intro-tech-text"
             />
+            <p className="intro-description">
+              I create reliable, user-friendly web experiences from idea to launch.
+            </p>
+            <div className="intro-actions">
+              <a className="intro-action intro-action--primary" href="#pengalaman-kerja">
+                Explore My Projects
+              </a>
+              <a className="intro-action" href="#hubungi-saya">
+                Let&apos;s Talk
+              </a>
+            </div>
           </div>
         </div>
       </div>
