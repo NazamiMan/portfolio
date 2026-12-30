@@ -7,7 +7,7 @@ const AboutMeSection = ({ timelineStep }) => (
         <div className="timeline-line-progress" />
       </div>
 
-      <article className={`timeline-item timeline-item--left ${timelineStep === 0 ? 'is-active' : ''}`}>
+      <article key={`step-${timelineStep}-intro`} className={`timeline-item timeline-item--left ${timelineStep === 0 ? 'is-active' : ''}`}>
         <div className="timeline-dot" />
         <div className="timeline-photo" aria-hidden="true">
           <img src={aboutPortrait} alt="" />
@@ -19,7 +19,7 @@ const AboutMeSection = ({ timelineStep }) => (
         </p>
       </article>
 
-      <article className={`timeline-item timeline-item--right ${timelineStep === 1 ? 'is-active' : ''}`}>
+      <article key={`step-${timelineStep}-story`} className={`timeline-item timeline-item--right ${timelineStep === 1 ? 'is-active' : ''}`}>
         <div className="timeline-dot" />
         <div className="timeline-photo" aria-hidden="true">
           <img src={aboutPortrait} alt="" />
@@ -31,7 +31,7 @@ const AboutMeSection = ({ timelineStep }) => (
         </p>
       </article>
 
-      <article className={`timeline-item timeline-item--left education-item ${timelineStep === 2 ? 'is-active' : ''}`}>
+      <article key={`step-${timelineStep}-sma`} className={`timeline-item timeline-item--left education-item ${timelineStep === 2 ? 'is-active' : ''}`}>
         <div className="timeline-dot" />
         <p className="timeline-year">03 — SMA</p>
         <h2>SMAN 2 BANGKALAN</h2>
@@ -40,7 +40,7 @@ const AboutMeSection = ({ timelineStep }) => (
         </p>
       </article>
 
-      <article className={`timeline-item timeline-item--right education-item ${timelineStep === 2 ? 'is-active' : ''}`}>
+      <article key={`step-${timelineStep}-college`} className={`timeline-item timeline-item--right education-item ${timelineStep === 2 ? 'is-active' : ''}`}>
         <div className="timeline-dot" />
         <p className="timeline-year">03 — Kuliah</p>
         <h2>Pendidikan Tinggi</h2>
@@ -49,7 +49,7 @@ const AboutMeSection = ({ timelineStep }) => (
         </p>
       </article>
 
-      <article className={`timeline-item timeline-item--right ${timelineStep === 3 ? 'is-active' : ''}`}>
+      <article key={`step-${timelineStep}-philosophy`} className={`timeline-item timeline-item--right ${timelineStep === 3 ? 'is-active' : ''}`}>
         <div className="timeline-dot" />
         <div className="timeline-photo" aria-hidden="true">
           <img src={aboutPortrait} alt="" />
@@ -61,7 +61,7 @@ const AboutMeSection = ({ timelineStep }) => (
         </p>
       </article>
 
-      <article className={`timeline-item timeline-item--left ${timelineStep === 4 ? 'is-active' : ''}`}>
+      <article key={`step-${timelineStep}-vision`} className={`timeline-item timeline-item--left ${timelineStep === 4 ? 'is-active' : ''}`}>
         <div className="timeline-dot" />
         <div className="timeline-photo" aria-hidden="true">
           <img src={aboutPortrait} alt="" />
