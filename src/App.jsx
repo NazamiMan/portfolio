@@ -44,7 +44,9 @@ function App() {
       const containerRect = scrollContainer.getBoundingClientRect()
       const distance = Math.max(1, rect.height - containerRect.height)
       const progress = Math.min(1, Math.max(0, -rect.top / distance))
+      const reveal = Math.min(1, Math.max(0, 1 - rect.top / containerRect.height))
       aboutSection.style.setProperty('--timeline-progress', `${progress * 100}%`)
+      aboutSection.style.setProperty('--about-reveal', `${reveal * 100}%`)
 
       if (progress < 0.18) setTimelineStep(0)
       else if (progress < 0.43) setTimelineStep(1)

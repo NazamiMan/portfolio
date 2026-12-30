@@ -37,7 +37,9 @@
 }
 
 .portfolio-dashboard {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 1;
   isolation: isolate;
   height: 100vh;
   height: 100dvh;
@@ -195,21 +197,26 @@
 
 .about-section {
   position: relative;
+  z-index: 2;
   height: 320vh;
   height: 320dvh;
   overflow: clip;
   background: #ffffff;
   color: #18181b;
   --timeline-progress: 0%;
+  --about-reveal: 0%;
 }
 
 .about-timeline {
   position: sticky;
   top: 0;
+  z-index: 2;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
   background: #ffffff;
+  transform: translateY(calc(100% - var(--about-reveal)));
+  will-change: transform;
 }
 
 .timeline-line {
