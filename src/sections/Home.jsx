@@ -1,0 +1,71 @@
+import GhostFibers from '../components/GhostFibers.jsx'
+import HalftoneReveal from '../components/HalftoneReveal.jsx'
+import TechText from '../components/TechText.jsx'
+import SplitText from '../components/SplitText.jsx'
+import portrait from '../assets/port-gemini.webp'
+
+const HomeSection = () => (
+  <section className="portfolio-dashboard" id="home" aria-label="Beranda">
+    <div className="visual-backdrop" aria-hidden="true">
+      <GhostFibers
+        className="ghost-fibers-effect"
+        glowColor="#7c3aed"
+        lineColor="#c4b5fd"
+        secondaryColor="#ffffff"
+      />
+      <div className="backdrop-shade" />
+    </div>
+    <div className="portrait-stage">
+      <div className="intro-content">
+        <HalftoneReveal
+          src={portrait}
+          mode="mono"
+          shape="dot"
+          cellSize={6}
+          inkColor="#21152f"
+          paperColor="#d7d1df"
+          revealRadius={155}
+          className="portrait-reveal"
+          role="img"
+          aria-label="Foto portrait pribadi"
+        />
+        <div className="intro-copy">
+          <SplitText
+            text="Hey, Im Firman Candra"
+            tag="h1"
+            textAlign="left"
+            hoverEffect="lift"
+            className="intro-heading"
+          />
+          <TechText
+            text="Software Developer"
+            fontFamily="'Poppins', sans-serif"
+            fontWeight={700}
+            fontSize={58}
+            color="#ffffff"
+            accentColor="#ffffff"
+            align="left"
+            reach={110}
+            labels
+            selection
+            draggable={false}
+            className="intro-tech-text"
+          />
+          <p className="intro-description">
+            I create reliable, user-friendly web experiences from idea to launch.
+          </p>
+          <div className="intro-actions">
+            <a className="intro-action intro-action--primary" href="#pengalaman-kerja">
+              Explore My Projects
+            </a>
+            <a className="intro-action" href="#hubungi-saya">
+              Let&apos;s Talk
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)
+
+export default HomeSection

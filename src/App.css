@@ -203,8 +203,8 @@
 .about-section {
   position: relative;
   z-index: 2;
-  height: 320vh;
-  height: 320dvh;
+  height: 400vh;
+  height: 400dvh;
   overflow: clip;
   background: #ffffff;
   color: #18181b;
@@ -326,6 +326,18 @@
 
 .timeline-item--left .timeline-description {
   margin-left: auto;
+}
+
+.education-item {
+  top: 50%;
+}
+
+.education-item h2 {
+  font-size: clamp(30px, 3.5vw, 48px);
+}
+
+.education-item .timeline-photo {
+  display: none;
 }
 
 .timeline-photo {
@@ -462,8 +474,8 @@
   }
 
   .about-section {
-    height: 300vh;
-    height: 300dvh;
+    height: 500vh;
+    height: 500dvh;
   }
 
   .timeline-line {
