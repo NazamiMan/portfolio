@@ -47,6 +47,9 @@ function App() {
       const reveal = Math.min(1, Math.max(0, 1 - rect.top / containerRect.height))
       aboutSection.style.setProperty('--timeline-progress', `${progress * 100}%`)
       aboutSection.style.setProperty('--about-reveal', `${reveal * 100}%`)
+      aboutSection.style.setProperty('--about-opacity', reveal.toFixed(3))
+      document.querySelector('.portfolio-dashboard')?.style.setProperty('--home-blur', `${(reveal * 12).toFixed(1)}px`)
+      document.querySelector('.portfolio-dashboard')?.style.setProperty('--home-opacity', (1 - reveal * 0.72).toFixed(3))
 
       if (progress < 0.18) setTimelineStep(0)
       else if (progress < 0.43) setTimelineStep(1)
