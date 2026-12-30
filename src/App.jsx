@@ -27,16 +27,7 @@ function App() {
     const aboutSection = document.querySelector('#about-me')
     if (!aboutSection) return undefined
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setActiveSection(entry.isIntersecting ? 'about-me' : 'home')
-      },
-      { root: document.querySelector('.portfolio-scroll'), threshold: 0.01 }
-    )
-
-    observer.observe(aboutSection)
     const scrollContainer = document.querySelector('.portfolio-scroll')
-    let snapTimer
 
     const updateTimeline = () => {
       if (!scrollContainer) return
@@ -50,32 +41,19 @@ function App() {
       aboutSection.style.setProperty('--about-opacity', reveal.toFixed(3))
       document.querySelector('.portfolio-dashboard')?.style.setProperty('--home-blur', `${(reveal * 12).toFixed(1)}px`)
       document.querySelector('.portfolio-dashboard')?.style.setProperty('--home-opacity', (1 - reveal * 0.72).toFixed(3))
+      setActiveSection(reveal > 0.05 ? 'about-me' : 'home')
 
       if (progress < 0.18) setTimelineStep(0)
       else if (progress < 0.43) setTimelineStep(1)
       else if (progress < 0.68) setTimelineStep(2)
       else setTimelineStep(3)
-
-      if (progress > 0.01 && progress < 0.99) {
-        window.clearTimeout(snapTimer)
-        snapTimer = window.setTimeout(() => {
-          const stops = [0, 0.25, 0.55, 0.82, 1]
-          const nearest = stops.reduce((best, stop) =>
-            Math.abs(stop - progress) < Math.abs(best - progress) ? stop : best
-          )
-          const targetTop = scrollContainer.scrollTop + rect.top + nearest * distance
-          scrollContainer.scrollTo({ top: targetTop, behavior: 'smooth' })
-        }, 180)
-      }
     }
 
     scrollContainer?.addEventListener('scroll', updateTimeline, { passive: true })
     updateTimeline()
 
     return () => {
-      observer.disconnect()
       scrollContainer?.removeEventListener('scroll', updateTimeline)
-      window.clearTimeout(snapTimer)
     }
   }, [])
 
@@ -231,10 +209,16 @@ function App() {
             wobble={0.55}
             onChange={(_index, item) => {
               if (!item.href?.startsWith('#')) return
-              document.querySelector(item.href)?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-              })
+              const scrollContainer = document.querySelector('.portfolio-scroll')
+              if (item.href === '#home') {
+                if (scrollContainer) {
+                  scrollContainer.scrollTop = 0
+                  scrollContainer.dispatchEvent(new Event('scroll'))
+                }
+                window.scrollTo(0, 0)
+                return
+              }
+              document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
             }}
             className="portfolio-nav"
           />
