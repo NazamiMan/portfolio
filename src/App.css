@@ -203,36 +203,32 @@
 .about-section {
   position: relative;
   z-index: 2;
-  height: 400vh;
-  height: 400dvh;
-  overflow: clip;
+  height: auto;
+  overflow: hidden;
   background: #ffffff;
   color: #18181b;
   --timeline-progress: 0%;
-  --about-reveal: 0%;
-  --about-opacity: 0;
 }
 
 .about-timeline {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 2;
-  height: 100vh;
-  height: 100dvh;
+  width: 100%;
+  height: 500vh;
+  height: 500dvh;
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 115%, rgba(124, 58, 237, 0.10), transparent 28%),
     linear-gradient(135deg, #ffffff 0%, #ffffff 72%, #faf9fd 100%);
-  transform: translateY(calc(100% - var(--about-reveal)));
-  opacity: var(--about-opacity);
-  will-change: transform;
+  transform: none;
+  opacity: 1;
 }
 
 .timeline-line {
   position: absolute;
   z-index: 1;
-  top: 12%;
-  bottom: 12%;
+  top: 0;
+  bottom: 0;
   left: 50%;
   width: 1px;
   background: #e4e4e7;
@@ -250,31 +246,53 @@
 .timeline-item {
   position: absolute;
   z-index: 3;
-  top: 50%;
   width: min(34vw, 390px);
-  opacity: 0;
+  opacity: 1;
+  visibility: visible;
   transform: translateY(-50%);
-  transition:
-    opacity 420ms ease,
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .timeline-item--left {
   right: calc(50% + 54px);
   text-align: right;
-  transform: translate(40px, -50%);
 }
 
 .timeline-item--right {
   left: calc(50% + 54px);
   text-align: left;
-  transform: translate(-40px, -50%);
 }
 
 .timeline-item.is-active {
   opacity: 1;
-  transform: translate(0, -50%);
+  visibility: visible;
+  transform: translateY(-50%);
+}
+
+.timeline-item:nth-of-type(1) {
+  top: 50vh;
+  top: 50dvh;
+}
+
+.timeline-item:nth-of-type(2) {
+  top: 150vh;
+  top: 150dvh;
+}
+
+.timeline-item:nth-of-type(3),
+.education-item:nth-of-type(4) {
+  top: 250vh;
+  top: 250dvh;
+}
+
+.timeline-item:nth-of-type(5) {
+  top: 350vh;
+  top: 350dvh;
+}
+
+.timeline-item:nth-of-type(6) {
+  top: 450vh;
+  top: 450dvh;
 }
 
 .timeline-dot {
@@ -329,7 +347,8 @@
 }
 
 .education-item {
-  top: 50%;
+  top: 250vh;
+  top: 250dvh;
 }
 
 .education-item h2 {
@@ -346,7 +365,7 @@
   top: 50%;
   width: min(26vw, 320px);
   height: min(52vh, 430px);
-  opacity: 0;
+  opacity: 1;
   transform: translateY(-50%) scale(0.9);
   transition:
     opacity 500ms ease,
@@ -372,10 +391,6 @@
   box-shadow: 0 24px 70px rgba(24, 24, 27, 0.14);
 }
 
-.timeline-item.is-active .timeline-photo {
-  opacity: 1;
-  transform: translateY(-50%) scale(1);
-}
 
 .navbar-container {
   position: fixed;
